@@ -1,5 +1,5 @@
 
-name: RAFTENDANCE APK
+name: Build ATTENDRA APK
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -25,12 +25,18 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
 
-      - name: Check Flutter
-        run: flutter --version
+      - name: Generate Android project
+        run: |
+          flutter create \
+            --platforms=android \
+            --org com.attendra \
+            --project-name attendra \
+            /tmp/attendra_scaffold
+          rm -rf android
+          cp -R /tmp/attendra_scaffold/android ./android
 
-      - name: Get dependencies
+      - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
