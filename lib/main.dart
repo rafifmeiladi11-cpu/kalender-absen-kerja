@@ -21,9 +21,10 @@ class AttendraApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'ATTENDRA',
+    return const HomePage();
+  }
+  
+}
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF5F6F9),
@@ -49,7 +50,7 @@ class _HomePageState extends State<HomePage> {
   int page = 0;
   DateTime month = DateTime.now();
   Set<String> attendance = {};
-  String employee = 'Pengguna ATTENDRA';
+  String employee = 'Pengguna RAFTENDANCE';
   double salary = 113000;
   bool darkMode = false;
 
